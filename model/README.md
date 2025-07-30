@@ -1,0 +1,1 @@
+A Human-GEM.yml will be downloaded to this folder after running process_templ_model.py
