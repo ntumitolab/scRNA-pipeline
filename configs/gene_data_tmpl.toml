@@ -1,0 +1,12 @@
+[input]
+    input_file_path = ""
+    sep = ","
+    header = 'infer'
+    index_col = 0
+[params]
+    convert_to_str = true
+    expression_threshold = 0
+    absent_expression = 0
+    data_transform = "log2"
+    discrete_transform = nan
+    ordered_thresholds = nan

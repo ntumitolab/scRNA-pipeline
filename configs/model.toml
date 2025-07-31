@@ -1,0 +1,61 @@
+[input]
+input_file_path = "./model/Human-GEM.yml"
+
+[param]
+name_tag = "human"
+
+[medium_data]
+name = "Hams"
+apply_before = true
+apply_after = false
+
+[medium_data.params]
+file_path = "Hams.tsv"
+conc_col_label = "mmol/L"
+conc_unit = "mmol/L"
+id_index = false
+name_index = true
+id_col_label = "human_1"
+name_col_label = nan
+
+[medium_data.params.csv_kw]
+sep = "\t"
+
+[medium_data.apply_params]
+cell_dgw = 1e-9
+n_cells_per_l = 1e09
+time_hr = 48
+flux_unit = "umol/g/hr"
+threshold = 1e-06
+
+[rescale]
+    precompute_path = nan
+    method = "geometric_mean"
+    n_iter = 10
+    saved_path = "./results/rescaling_hams_fa"
+
+[consistency]
+method = "FASTCC"
+saved_path = "./results/consistency_test_hams_fa"
+
+[consistency.params]
+tol = 1e-06
+
+[functionality_test]
+method = "default"
+saved_path = "./results/functionality_test_hams_fa"
+
+[functionality_test.params]
+tasks_file_name = "tasks_human1.json"
+
+[functionality_test.test_tasks]
+model_compartment_parenthesis = "{}"
+method = "pFBA"
+method_kws = nan
+solver = "gurobi"
+get_support_rxns = true
+task_ids = "all"
+verbosity = 0
+fail_threshold = 1e-06
+n_additional_path = 0
+log = nan

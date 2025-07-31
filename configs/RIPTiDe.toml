@@ -1,0 +1,21 @@
+integrator_name = "RIPTiDeSampling"
+saved_path = "./results/fluxes/{}"
+protected_rxns = ["MAR13082"]
+sampling_n = 1000
+do_sampling = true
+sampling_method = "optgp"
+obj_frac = 0.8
+sampling_obj_frac = 0.6
+
+
+[precompute]
+    [precompute.model]
+        cobra_model_path = "./results/consistency_test_hams_fa/result/consistent_model.json"
+        model_name_tag = "human1"
+    [precompute.tasks]
+        task_result_path = "./results/functionality_test_hams_fa"
+    [precompute.threshold]
+        threshold_result_path = "./results/threshold/rFASTCORMICS"
+        type = "rFASTCORMICS"
+    [precompute.rxn_scaling_factor]
+        file_path = "./results/rescaling_hams_fa/result/rxn_scaling_factor.toml"

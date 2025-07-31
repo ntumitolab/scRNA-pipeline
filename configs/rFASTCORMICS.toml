@@ -1,0 +1,22 @@
+integrator_name = "rFASTCORMICS"
+saved_path = "./results/gene_data_integration/rFASTCORMICS"
+protected_rxns = []
+consistent_checking_method = nan
+unpenalized_subsystem = "Transport.*"
+method = "onestep"
+threshold = 1e-6
+
+[threshold_kws]
+    return_heuristic = false
+
+[precompute]
+    [precompute.model]
+        cobra_model_path = "./results/consistency_test_hams_fa/result/consistent_model.json"
+        model_name_tag = "human1"
+    [precompute.tasks]
+        task_result_path = "./results/functionality_test_hams_fa"
+    [precompute.threshold]
+        threshold_result_path = "./results/threshold/rFASTCORMICS"
+        type = "rFASTCORMICS"
+    [precompute.rxn_scaling_factor]
+        file_path = "./results/rescaling_hams_fa/result/rxn_scaling_factor.toml"

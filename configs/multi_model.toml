@@ -1,0 +1,4 @@
+models_input_dir = "path_dir"
+model_type = "cobra"
+group_factor_path = ""
+models_input_path = "./results/gene_data_integration/ocr_constrained/{}.json"
