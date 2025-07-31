@@ -1,0 +1,22 @@
+table_saved_folder = "./results/pathway_analysis/tables"
+factor_to_sep = "cell type"
+factor_to_compare = "treatment"
+
+[flux_analysis]
+sampling_step = 10  # set it to higher if the analysis takes too long. Lower values give you more samples to analyze.
+
+[pathway_analysis]
+p_val_thres = 0.05  # threshold to determine differentially activated reactions. Higher = more reactions
+hedges_thres = 0.05  # threshold to determine differentially activated reactions. Lower hedges thresholds give you more reactions.
+
+[flux_visualization]
+fig_output_folder = "./results/pathway_analysis/figs"  # where to output the figures
+rxn_ids="OXPHOS"  # can be replaced by an reaction ID array like this: ['MAR06921', 'MAR06914']
+dpi = 450
+kind = "violin"  # can be violin, bar, box, boxen..
+file_ext = "png"  # can be svg, pdf, png, and jpg
+
+[pathway_analysis_visualization]
+fig_output_folder = "./results/pathway_analysis/figs"
+dpi = 450
+file_ext = "png"

@@ -1,6 +1,6 @@
 # Integrating GEMs with scRNA-seq data
 This repo contains the Python and R scripts for analyzing scRNA-seq data from Tsai's lab.
-
+Please note that the code in this repo cannot be generalized to other scRNA-seq or bulk RNA-seq data .
 
 ## Installation
 
@@ -60,12 +60,14 @@ This step integrate the template model with RNA-seq data, and uses the OCR data 
 python ./scripts/integrate_rna.py -p CD4
 python ./scripts/integrate_rna.py -p CD8
 
+# This adjusts OCR-related reactions' constraints. Input file (-i) should be a seahorse table with Sample, Group, and Measurement columns.
 python ./scripts/integrate_ocr.py -i ./data/Seahorse_TsaiLab.xlsx
 ```
 
 
 ### Step 5. Flux simulation
 Perform RIPTiDe algorithm to sample metabolic fluxes
+Output folder (saved_path) and other settings can be changed in the ./configs/RIPTiDe.toml
 
 ```bash
 
@@ -74,13 +76,19 @@ python ./scripts/flux_sampling.py -p CD4
 python ./scripts/flux_sampling.py -p CD8
 ```
 
+### Step 6. Pathway analysis and visualization(optional)
+Perform pathway analysis and draw the results (optional).
+Output folders can be changed in the ./configs/flux_investigation.toml
 
 
-### Step 6. Pathway analysis
+```bash
 
+# If -v (or --visualize) is not assigned, the program won't generate any plot
+python ./scripts/pathway_analysis.py -p CD4
+python ./scripts/pathway_analysis.py -p CD8
 
+# This generates the plots for flux distribution and pathway analysis stat
+python ./scripts/pathway_analysis.py -p CD4 -v
+python ./scripts/pathway_analysis.py -p CD8 -v
 
-
-### Step 7. Visualization
-
-python ./script... --reactions MAR04097 
+```
