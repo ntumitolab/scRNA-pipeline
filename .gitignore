@@ -3,3 +3,6 @@
 *.h5
 data/*.csv
 Human-GEM.yml
+fluxes/
+gene_data_integration/
+threshold/

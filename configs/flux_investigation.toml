@@ -1,5 +1,5 @@
 table_saved_folder = "./results/pathway_analysis/tables"
-factor_to_sep = "cell type"
+factor_to_sep = "cell_type"
 factor_to_compare = "treatment"
 
 [flux_analysis]
@@ -14,9 +14,9 @@ fig_output_folder = "./results/pathway_analysis/figs"  # where to output the fig
 rxn_ids="OXPHOS"  # can be replaced by an reaction ID array like this: ['MAR06921', 'MAR06914']
 dpi = 450
 kind = "violin"  # can be violin, bar, box, boxen..
-file_ext = "png"  # can be svg, pdf, png, and jpg
+file_ext = "pdf"  # can be svg, pdf, png, and jpg
 
 [pathway_analysis_visualization]
 fig_output_folder = "./results/pathway_analysis/figs"
 dpi = 450
-file_ext = "png"
+file_ext = "pdf"

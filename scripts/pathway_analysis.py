@@ -13,18 +13,19 @@ import pandas as pd
 from pipeGEM.analysis.results import ModelScalingResult
 from pipeGEM.cli._utils import read_configs, do_flux_analysis, run_integration_pipeline, find_threshold, load_gene_data
 from pipeGEM.data import GeneData
-from pipeGEM.utils import apply_medium_constraint
+from pipeGEM.utils import apply_medium_constraint, parse_toml_file
 from pipeGEM.analysis import SamplingAnalysis, PairwiseTestResult
 from pipeGEM import Model, load_model, Group
 
 import argparse
 
 
-def organize_sampling_res(prefix, flux_res_path):
+def organize_sampling_res(prefix, flux_res_path, sample_list):
     results = []
-
-    for fn in tqdm(Path(flux_res_path).iterdir()):
-        if prefix not in fn.stem:
+    all_flux_path = [flux_res_path.format(sample) for sample in sample_list]
+    for fn in tqdm(all_flux_path):
+        fn = Path(fn)
+        if prefix not in fn.stem or not fn.exists():
             continue
         
         res = SamplingAnalysis.load_result(fn / "result/sampling_result/result/flux_df.csv",
@@ -155,10 +156,17 @@ if __name__ == "__main__":
         r_sys = json.load(f)
     
     conf_for_path_analysis = parse_toml_file(config_path / f"flux_investigation.toml")
-    Path(conf_for_path_analysis['table_saved_folder']).mkdir(exist_ok=True, parent=True)
+    Path(conf_for_path_analysis['table_saved_folder']).mkdir(exist_ok=True, parents=True)
     
+    data_conf = parse_toml_file(config_path / f"gene_data_{prefix}.toml")
+    sample_list = pd.read_csv(data_conf["input"]['input_file_path'], 
+                              sep=data_conf["input"].get('sep', ','),
+                              index_col=data_conf["input"].get('index_col', 0)).columns.to_list()
+
+    print(f"Found {len(sample_list)} in data")
     results = organize_sampling_res(prefix=prefix, 
-                                    flux_res_path=conf_for_flux['saved_path'])
+                                    flux_res_path=conf_for_flux['saved_path'],
+                                    sample_list=sample_list)
     diff_res, ag_sampling_res = get_diff_res(results, 
                                              prefix=prefix, 
                                              between=conf_for_path_analysis['factor_to_compare'],
@@ -172,8 +180,8 @@ if __name__ == "__main__":
                                  **conf_for_path_analysis['pathway_analysis'])
     
     if args.visualize:
-        Path(conf_for_path_analysis['flux_visualization']['fig_output_folder']).mkdir(exist_ok=True, parent=True)
-        Path(conf_for_path_analysis['pathway_analysis_visualization']['fig_output_folder']).mkdir(exist_ok=True, parent=True)
+        Path(conf_for_path_analysis['flux_visualization']['fig_output_folder']).mkdir(exist_ok=True, parents=True)
+        Path(conf_for_path_analysis['pathway_analysis_visualization']['fig_output_folder']).mkdir(exist_ok=True, parents=True)
         
         plot_flux_dist(ag_sampling_res, 
                        prefix=prefix,

@@ -42,13 +42,8 @@ def duplicate_folder_for_columns(source_folder, column_names, destination_base=N
         
         # Create destination path
         dest_path = destination_base / column_name
-        
-        # Handle duplicate names by appending index
-        counter = 1
-        original_dest_path = dest_path
-        while dest_path.exists():
-            dest_path = Path(str(original_dest_path) + f"_{counter}")
-            counter += 1
+        if dest_path.exists():
+            continue
         
         try:
             # Copy the entire folder
