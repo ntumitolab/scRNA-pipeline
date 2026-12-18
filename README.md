@@ -43,6 +43,14 @@ python ./scripts/process_templ_model.py
 
 ```
 
+These precomputed results are also available as tarballs on the [Releases](https://github.com/ntumitolab/scRNA-pipeline/releases) page. If you download them, extract all three into `results/` and skip this step:
+
+```bash
+tar -xJf rescaling_hams_fa.tar.xz -C results/
+tar -xJf consistency_test_hams_fa.tar.xz -C results/
+tar -xJf functionality_test_hams_fa.tar.xz -C results/
+```
+
 ### Step 3. Find gene expression thresholds
 This step creates threshold analysis result files for the cpm_th data (in ./results/threshold)
 ```bash
