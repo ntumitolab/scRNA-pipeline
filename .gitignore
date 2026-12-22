@@ -1,9 +1,10 @@
-*.rds
-.ipynb_checkpoints
-*.h5
-data/*.csv
+__pycache__/
 gene_data_integration/
 threshold/
 results/
 dist/
 tmp/
+*.rds
+.ipynb_checkpoints
+*.h5
+data/*.csv
