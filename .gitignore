@@ -2,10 +2,8 @@
 .ipynb_checkpoints
 *.h5
 data/*.csv
-Human-GEM.yml
-fluxes/
 gene_data_integration/
 threshold/
 results/
 dist/
-PLANS.md
+tmp/
