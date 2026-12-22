@@ -1,0 +1,25 @@
+[project]
+name = "scrna-pipeline"
+version = "0.1.0"
+description = "Tsai lab scRNA-seq + Human-GEM integration pipeline"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cobra",
+    "matplotlib",
+    "numpy",
+    "openpyxl",
+    "pandas",
+    "pint",
+    "pipegem",
+    "requests",
+    "scanpy",
+    "seaborn",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+gurobi = ["gurobipy"]
+
+[tool.uv]
+package = false

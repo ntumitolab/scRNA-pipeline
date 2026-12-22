@@ -8,3 +8,4 @@ tmp/
 .ipynb_checkpoints
 *.h5
 data/*.csv
+.venv/
