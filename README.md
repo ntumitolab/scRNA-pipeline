@@ -1,5 +1,7 @@
 # Integrating GEMs with scRNA-seq data
 
+> Upstream repository: [qwerty239qwe/scRNA-pipeline](https://github.com/qwerty239qwe/scRNA-pipeline)
+
 This repo contains the Python and R scripts specific for scRNA-seq data from Tsai's lab.
 Please note that the code in this repo cannot be generalized to other scRNA-seq or bulk RNA-seq data .
 
