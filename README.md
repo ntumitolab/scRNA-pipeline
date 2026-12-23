@@ -1,5 +1,6 @@
 # Integrating GEMs with scRNA-seq data
-This repo contains the Python and R scripts for analyzing scRNA-seq data from Tsai's lab.
+
+This repo contains the Python and R scripts specific for scRNA-seq data from Tsai's lab.
 Please note that the code in this repo cannot be generalized to other scRNA-seq or bulk RNA-seq data .
 
 ## Installation
@@ -10,7 +11,7 @@ pip install pipegem
 
 ```
 
-Installing Gurobi solver is strongly recommanded! (A solver used for solving LP problems)
+Installing the Gurobi solver is strongly recommended! (A solver used for solving LP problems)
 Please refer to:
 https://www.gurobi.com/academia/academic-program-and-licenses/
 
@@ -83,6 +84,14 @@ Output folder (saved_path) and other settings can be changed in the ./configs/RI
 python ./scripts/flux_sampling.py -p CD4
 python ./scripts/flux_sampling.py -p CD8
 ```
+
+Precomputed RIPTiDe flux-sampling outputs for all 248 samples are also available on the [Releases](https://github.com/ntumitolab/scRNA-pipeline/releases) page (`precomputed-results-v1`), grouped by T-cell subtype and treatment (e.g. `fluxes_CD4_Active_Mock.tar.xz`). Each archive already contains decompressed `flux_df.csv` files. Download the groups you need, extract them into `results/fluxes/`, and skip this step:
+
+```bash
+tar -xJf fluxes_CD4_Active_Mock.tar.xz -C results/fluxes/
+```
+
+Verify downloads with `fluxes_sha256sums.txt` from the same release. To rebuild the archives from a local `results/fluxes/` tree, run `python ./scripts/package_fluxes.py` (add `--upload` to refresh the release).
 
 ### Step 6. Pathway analysis and visualization(optional)
 Perform pathway analysis and draw the results (optional).
